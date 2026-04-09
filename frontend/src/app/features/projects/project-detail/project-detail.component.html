@@ -1,0 +1,102 @@
+<div class="fade-in">
+  <!-- Header -->
+  <div class="d-flex align-items-center mb-5 gap-3">
+    <a routerLink="/projects" class="btn btn-cyber-outline p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+      <i data-lucide="arrow-left" style="width: 24px;"></i>
+    </a>
+    <div class="flex-grow-1">
+      <div class="d-flex align-items-center gap-2">
+        <h2 class="text-main m-0">{{ project?.name || 'Loading Project...' }}</h2>
+        <span class="badge bg-secondary-accent fs-8 py-1 px-2 opacity-75">{{ project?.clientName }}</span>
+      </div>
+      <p class="text-muted m-0 fs-7 opacity-75">{{ project?.description }}</p>
+    </div>
+    
+    <button *ngIf="authService.user()?.role === 'ORG'" 
+            (click)="showSuiteModal = true" 
+            class="btn btn-cyber d-flex align-items-center">
+      <i data-lucide="plus" class="me-2" style="width: 20px;"></i>
+      New Suite
+    </button>
+  </div>
+
+  <!-- Stats Row -->
+  <div class="responsive-grid mb-5" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+    <div class="glass-panel p-3 d-flex align-items-center">
+        <div class="p-2 rounded-3 me-3" style="background: rgba(0, 240, 255, 0.1);">
+            <i data-lucide="box" class="text-primary-accent" style="width: 20px;"></i>
+        </div>
+        <div>
+            <span class="text-muted fs-8 d-block">Total Suites</span>
+            <h5 class="text-main m-0">{{ suites.length }}</h5>
+        </div>
+    </div>
+    <div class="glass-panel p-3 d-flex align-items-center">
+        <div class="p-2 rounded-3 me-3" style="background: rgba(112, 0, 255, 0.1);">
+            <i data-lucide="list-checks" class="text-secondary-accent" style="width: 20px;"></i>
+        </div>
+        <div>
+            <span class="text-muted fs-8 d-block">Test Cases</span>
+            <h5 class="text-main m-0">{{ project?.stats?.caseCount || 0 }}</h5>
+        </div>
+    </div>
+  </div>
+
+  <!-- Suites Grid -->
+  <div *ngIf="loading" class="responsive-grid">
+    <div *ngFor="let i of [1,2,3]" class="glass-panel p-4" style="height: 150px; opacity: 0.5;"></div>
+  </div>
+
+  <div *ngIf="!loading && suites.length === 0" class="glass-panel p-5 text-center fade-in">
+    <div class="mb-4">
+      <i data-lucide="box" style="width: 64px; height: 64px; color: var(--text-muted); opacity: 0.2;"></i>
+    </div>
+    <h4 class="text-main">No suites in this project</h4>
+    <p class="text-muted">Test suites help you group test cases by feature or module.</p>
+    <button *ngIf="authService.user()?.role === 'ORG'" (click)="showSuiteModal = true" class="btn btn-cyber-outline mt-3">
+      Create Your First Suite
+    </button>
+  </div>
+
+  <div *ngIf="!loading && suites.length > 0" class="responsive-grid fade-in">
+    <div *ngFor="let suite of suites" class="glass-panel p-4 suite-card h-100 position-relative group">
+      <div class="d-flex justify-content-between align-items-start mb-3">
+        <h5 class="text-main m-0">{{ suite.name }}</h5>
+        <button *ngIf="authService.user()?.role === 'ORG'" 
+                class="btn btn-link p-0 text-muted opacity-0 group-hover-opacity-100 transition" 
+                (click)="confirmDeleteSuite(suite._id)">
+          <i data-lucide="trash-2" style="width: 16px; color: var(--danger-accent);"></i>
+        </button>
+      </div>
+      
+      <p class="text-muted fs-7 mb-4 opacity-75">{{ suite.description || 'No description provided.' }}</p>
+      
+      <div class="d-flex align-items-center justify-content-between pt-3 border-top" style="border-color: var(--border-glass) !important;">
+        <span class="text-muted fs-8">Test Cases: <span class="text-main fw-bold">{{ suite.stats?.caseCount || 0 }}</span></span>
+        <a [routerLink]="['/projects', projectId, 'suites', suite._id]" class="btn btn-cyber-outline btn-sm px-3">View Cases</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Components -->
+<app-suite-modal *ngIf="showSuiteModal" 
+                [projectId]="projectId!" 
+                (close)="showSuiteModal = false" 
+                (created)="onSuiteCreated()">
+</app-suite-modal>
+
+<app-confirm-modal *ngIf="showConfirmDelete"
+                  title="Delete Test Suite"
+                  message="Are you sure you want to delete this suite? All associated test cases and results will be permanently removed."
+                  confirmText="Delete Suite"
+                  [loading]="deleting"
+                  (confirm)="executeDeleteSuite()"
+                  (close)="showConfirmDelete = false">
+</app-confirm-modal>
+
+<style>
+  .group:hover .group-hover-opacity-100 {
+    opacity: 1 !important;
+  }
+</style>

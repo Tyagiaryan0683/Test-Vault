@@ -1,0 +1,59 @@
+<div class="modal-overlay d-flex align-items-center justify-content-center p-3" (click)="$event.target === $event.currentTarget && close.emit()">
+  <div class="glass-panel p-lg-5 p-4 shadow-lg fade-in" style="width: 100%; max-width: 500px; position: relative;">
+    <button (click)="close.emit()" class="btn btn-link p-0 text-muted position-absolute top-0 end-0 mt-4 me-4 transition hover-scale">
+      <i data-lucide="x" style="width: 24px; height: 24px;"></i>
+    </button>
+
+    <div class="mb-5">
+      <h3 class="text-main mb-2">Create Test Suite</h3>
+      <p class="text-muted opacity-75">Group related test cases into a functional suite.</p>
+    </div>
+
+    <form [formGroup]="suiteForm" (ngSubmit)="onSubmit()">
+      <div *ngIf="error" class="alert alert-danger mb-4 py-2 border-0" style="background: rgba(255, 0, 85, 0.1); color: #ff0055;">
+        {{ error }}
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label text-main opacity-75 fw-medium">Suite Name</label>
+        <input type="text" formControlName="name" class="form-control cyber-input" placeholder="e.g., User Authentication">
+      </div>
+
+      <div class="mb-5">
+        <label class="form-label text-main opacity-75 fw-medium">Description</label>
+        <textarea formControlName="description" class="form-control cyber-input" rows="3" placeholder="Describe the testing scope of this suite..."></textarea>
+      </div>
+
+      <div class="d-flex gap-3 mt-5">
+        <button type="button" (click)="close.emit()" class="btn btn-cyber-outline flex-grow-1 py-3" [disabled]="loading">
+          Cancel
+        </button>
+        <button type="submit" class="btn btn-cyber flex-grow-1 py-3" [disabled]="loading || suiteForm.invalid">
+          <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+          Create Suite
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<style>
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+    z-index: 2000;
+  }
+  .cyber-input {
+    background: var(--highlight-glass) !important;
+    border: 1px solid var(--border-glass);
+    color: var(--text-main) !important;
+    padding: 0.8rem 1rem;
+    border-radius: 10px;
+  }
+  .cyber-input:focus { border-color: var(--primary-accent); outline: none; }
+</style>

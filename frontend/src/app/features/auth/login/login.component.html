@@ -1,0 +1,92 @@
+<!-- Modern Login Page -->
+<div class="login-container">
+  <div class="login-card">
+    <!-- Logo/Brand Section -->
+    <div class="brand-section">
+      <div class="logo-container">
+        <div class="logo-icon">
+          <i data-lucide="shield-check"></i>
+        </div>
+      </div>
+      <h1 class="brand-title">TestVault</h1>
+      <p class="brand-subtitle">Welcome back! Please sign in to your account</p>
+    </div>
+
+    <!-- Login Form -->
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+
+      <!-- Email Field -->
+      <div class="form-group">
+        <label for="email" class="form-label">Email Address</label>
+        <div class="input-container">
+          <i data-lucide="mail" class="input-icon"></i>
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            class="form-input"
+            placeholder="Enter your email"
+            autocomplete="email"
+          >
+        </div>
+        <div *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched" class="field-error">
+          Please enter a valid email address
+        </div>
+      </div>
+
+      <!-- Password Field -->
+      <div class="form-group">
+        <label for="password" class="form-label">Password</label>
+        <div class="input-container">
+          <i data-lucide="lock" class="input-icon"></i>
+          <input
+            id="password"
+            type="password"
+            formControlName="password"
+            class="form-input"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+          >
+        </div>
+        <div *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched" class="field-error">
+          Password must be at least 8 characters
+        </div>
+      </div>
+
+      <!-- Forgot Password Link -->
+      <div class="forgot-password">
+        <a href="#" class="forgot-link">Forgot your password?</a>
+      </div>
+
+        <!-- Error Message -->
+             <div *ngIf="error" class="error-message">
+        <i data-lucide="alert-circle" class="error-icon"></i>
+        <span>{{ error }}</span>
+      </div>
+
+      <!-- Submit Button -->
+      <button
+        type="submit"
+        [disabled]="loading || loginForm.invalid"
+        class="login-button"
+      >
+        <span *ngIf="loading" class="loading-spinner"></span>
+        <span *ngIf="!loading">Sign In</span>
+        <span *ngIf="loading">Signing In...</span>
+      </button>
+
+      <!-- Sign Up Link -->
+      <div class="signup-section">
+        <span class="signup-text">Don't have an account?</span>
+        <a routerLink="/signup" class="signup-link">Create one</a>
+      </div>
+    </form>
+  </div>
+
+  <!-- Background Elements -->
+  <div class="background-elements">
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+    <div class="bg-shape shape-3"></div>
+  </div>
+</div>

@@ -1,0 +1,123 @@
+<div *ngIf="loading" class="d-flex justify-content-center align-items-center" style="height: 60vh;">
+  <div class="spinner-border text-primary-accent" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+</div>
+
+<div *ngIf="!loading && dashboardData" class="fade-in">
+  <!-- Stats Grid -->
+  <div class="responsive-grid mb-5">
+    <div class="glass-panel p-4 d-flex flex-column justify-content-between stat-card">
+      <div>
+        <span class="text-muted opacity-75 fs-6 fw-medium">Total Projects</span>
+        <h2 class="mt-2 mb-0 text-main">{{ dashboardData.projectCount }}</h2>
+      </div>
+      <div class="mt-3">
+        <span class="text-success-accent d-flex align-items-center fs-7">
+          <span class="dot me-2"></span> Active Now
+        </span>
+      </div>
+    </div>
+
+    <div class="glass-panel p-4 d-flex flex-column justify-content-between stat-card">
+      <div>
+        <span class="text-muted opacity-75 fs-6 fw-medium">Active Testers</span>
+        <h2 class="mt-2 mb-0 text-main">{{ dashboardData.testerCount }}</h2>
+      </div>
+      <div class="mt-3">
+        <span class="text-primary-accent d-flex align-items-center fs-7">
+          <span class="pulse me-2"></span> Tracking Active
+        </span>
+      </div>
+    </div>
+
+    <div class="glass-panel p-4 d-flex flex-column justify-content-between stat-card">
+      <div>
+        <span class="text-muted opacity-75 fs-6 fw-medium">Test Cases</span>
+        <h2 class="mt-2 mb-0 text-main">{{ dashboardData.totalCases }}</h2>
+      </div>
+      <div class="mt-3 pt-2">
+        <div class="progress" style="height: 6px; background: var(--border-glass);">
+          <div class="progress-bar bg-secondary-accent" style="width: 70%"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass-panel p-4 d-flex flex-column justify-content-between stat-card glow-border highlight-card">
+      <div>
+        <span class="text-muted opacity-75 fs-6 fw-medium">Active Runs</span>
+        <h2 class="mt-2 mb-0 text-main">3</h2>
+      </div>
+      <div class="mt-3">
+        <button class="btn btn-cyber-outline btn-sm w-100 py-2">Quick View</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <!-- Execution Health Chart -->
+    <div class="col-lg-5">
+      <div class="glass-panel p-4 h-100">
+        <h5 class="mb-4">Execution Health</h5>
+        <div id="chart">
+          <apx-chart
+            [series]="chartOptions.series"
+            [chart]="chartOptions.chart"
+            [labels]="chartOptions.labels"
+            [colors]="chartOptions.colors"
+            [fill]="chartOptions.fill"
+            [dataLabels]="chartOptions.dataLabels"
+            [plotOptions]="chartOptions.plotOptions"
+            [stroke]="chartOptions.stroke"
+            [legend]="chartOptions.legend"
+          ></apx-chart>
+        </div>
+        <div class="d-flex justify-content-around mt-2 text-center">
+            <div>
+                <span class="d-block text-secondary fs-7 mb-1">Pass</span>
+                <span class="fw-bold text-success-accent">{{ dashboardData.executionStats[0]?.count || 0 }}</span>
+            </div>
+            <div>
+                <span class="d-block text-secondary fs-7 mb-1">Fail</span>
+                <span class="fw-bold text-danger-accent">{{ dashboardData.executionStats[1]?.count || 0 }}</span>
+            </div>
+            <div>
+                <span class="d-block text-secondary fs-7 mb-1">Skip</span>
+                <span class="fw-bold text-warning-accent">{{ dashboardData.executionStats[2]?.count || 0 }}</span>
+            </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="col-lg-7">
+      <div class="glass-panel p-4 h-100">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h5 class="m-0">Recent Activity</h5>
+          <button class="btn btn-link py-0 text-primary-accent text-decoration-none fs-7">View Log</button>
+        </div>
+        
+        <div class="activity-timeline">
+          <div *ngFor="let act of dashboardData.recentActivity" class="activity-item d-flex mb-4">
+            <div class="activity-icon me-3">
+              <div class="rounded-circle d-flex align-items-center justify-content-center" 
+                   [ngStyle]="{'background': act.action === 'TESTRUN_COMPLETED' ? 'rgba(0, 255, 136, 0.1)' : 'rgba(112, 0, 255, 0.1)', 
+                               'border': act.action === 'TESTRUN_COMPLETED' ? '1px solid #00ff88' : '1px solid #7000ff'}">
+                <div [class]="act.action === 'TESTRUN_COMPLETED' ? 'bg-success-accent' : 'bg-secondary-accent'" style="width: 8px; height: 8px; border-radius: 50%;"></div>
+              </div>
+            </div>
+            <div class="activity-content">
+              <p class="m-0 text-main fs-6">
+                <span class="fw-bold">{{ act.userId.name }}</span> 
+                {{ act.action.replace('_', ' ').toLowerCase() }} 
+                <span class="text-primary-accent" *ngIf="act.details.projectName">{{ act.details.projectName }}</span>
+                <span class="text-primary-accent" *ngIf="act.details.runName">{{ act.details.runName }}</span>
+              </p>
+              <span class="text-muted fs-7 opacity-75">{{ act.createdAt | date:'shortTime' }} • {{ act.createdAt | date:'MMM d' }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

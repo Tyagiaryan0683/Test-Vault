@@ -1,0 +1,225 @@
+/* 
+===============================================
+TESTVAULT - DYNAMIC THEME SYSTEM
+===============================================
+*/
+
+// Import Bootstrap
+@import 'bootstrap/scss/bootstrap';
+
+// THEME TOKENS
+:root {
+  /* Constant Brand Colors */
+  --primary-accent: #00ff88; /* Changed to parrot green */
+  --secondary-accent: #7000ff;
+  --success-accent: #00ff88;
+  --danger-accent: #ff0055;
+  --warning-accent: #ffb800;
+  
+  /* [DARK THEME - DEFAULT] */
+  --app-bg: #05050f;
+  --surface-glass: rgba(20, 20, 35, 0.4);
+  --surface-header: rgba(10, 10, 20, 0.7);
+  --surface-sidebar: rgba(10, 10, 20, 0.6);
+  --border-glass: rgba(255, 255, 255, 0.08);
+  --highlight-glass: rgba(255, 255, 255, 0.03);
+  --text-main: #ffffff;
+  --text-muted: #a0a0bd;
+  --shadow-main: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+  
+  --aurora-1: radial-gradient(circle at 15% 50%, rgba(112, 0, 255, 0.15), transparent 25%);
+  --aurora-2: radial-gradient(circle at 85% 30%, rgba(0, 255, 136, 0.15), transparent 25%);
+  --mesh-opacity: 0.02;
+}
+
+[data-theme="light"] {
+  /* [LIGHT THEME] */
+  --app-bg: #f8f9fc;
+  --surface-glass: rgba(255, 255, 255, 0.7);
+  --surface-header: rgba(255, 255, 255, 0.85);
+  --surface-sidebar: rgba(255, 255, 255, 0.8);
+  --border-glass: rgba(0, 0, 0, 0.06);
+  --highlight-glass: rgba(0, 210, 255, 0.04);
+  --text-main: #1a1a2e;
+  --text-muted: #5e5e7a;
+  --shadow-main: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+  
+  --aurora-1: radial-gradient(circle at 15% 50%, rgba(112, 0, 255, 0.08), transparent 25%);
+  --aurora-2: radial-gradient(circle at 85% 30%, rgba(0, 255, 136, 0.08), transparent 25%);
+  --mesh-opacity: 0.01;
+}
+
+// Typography & Base
+body {
+  font-family: 'Outfit', sans-serif;
+  background-color: var(--app-bg);
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(0, 255, 136, 0.12), transparent 18%),
+    radial-gradient(circle at 88% 22%, rgba(112, 0, 255, 0.12), transparent 20%),
+    linear-gradient(180deg, rgba(5, 8, 18, 0.95), rgba(3, 5, 13, 1));
+  background-attachment: fixed;
+  background-size: cover;
+  color: var(--text-main);
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+}
+
+// Glassmorphism Utilities
+.glass-panel {
+  background: var(--surface-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-glass);
+  border-radius: 16px;
+  box-shadow: var(--shadow-main);
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: var(--surface-glass);
+    border-color: var(--primary-accent);
+    transform: translateY(-2px);
+  }
+}
+
+.glass-header {
+  background: var(--surface-header);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border-glass);
+  z-index: 1000;
+}
+
+.glass-sidebar {
+  background: var(--surface-sidebar);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-right: 1px solid var(--border-glass);
+  z-index: 1100;
+}
+
+// Custom Buttons
+.btn-cyber {
+  background: linear-gradient(135deg, var(--secondary-accent), #4000ff);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 0.6rem 1.8rem;
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 15px rgba(112, 0, 255, 0.3);
+  
+  &:hover:not(:disabled) {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(112, 0, 255, 0.4);
+    color: white;
+  }
+  
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.btn-cyber-outline {
+  background: transparent;
+  color: var(--primary-accent);
+  border: 2px solid var(--primary-accent);
+  border-radius: 10px;
+  padding: 0.6rem 1.8rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  
+  &:hover:not(:disabled) {
+    background: rgba(0, 240, 255, 0.1);
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+    color: var(--primary-accent);
+  }
+}
+
+// Layout Utilities
+.app-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  position: relative;
+}
+
+.main-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2rem;
+  background: transparent;
+  width: 100%;
+}
+
+// Responsive Grid
+.responsive-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+// Sidebar Mobile Overlay
+ .sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    z-index: 1050;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    
+    &.active {
+      opacity: 1;
+      visibility: visible;
+    }
+}
+
+@media (max-width: 991.98px) {
+  .glass-sidebar {
+    position: fixed;
+    left: -280px;
+    top: 0;
+    bottom: 0;
+    width: 280px !important;
+    transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    &.open {
+      left: 0;
+    }
+  }
+  
+  .main-content {
+    padding: 1rem;
+  }
+}
+
+// Scrollbar
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(var(--primary-accent), 0.2);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-accent);
+}

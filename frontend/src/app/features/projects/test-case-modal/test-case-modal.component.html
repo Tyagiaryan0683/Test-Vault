@@ -1,0 +1,119 @@
+<div class="modal-overlay d-flex align-items-center justify-content-center p-3" (click)="$event.target === $event.currentTarget && close.emit()">
+  <div class="glass-panel p-lg-5 p-4 shadow-lg fade-in scrollable-modal" style="width: 100%; max-width: 800px; max-height: 90vh; position: relative; overflow-y: auto;">
+    <button (click)="close.emit()" class="btn btn-link p-0 text-muted position-absolute top-0 end-0 mt-4 me-4 transition hover-scale">
+      <i data-lucide="x" style="width: 24px; height: 24px;"></i>
+    </button>
+
+    <div class="mb-5">
+      <h3 class="text-main mb-2">Create New Test Case</h3>
+      <p class="text-muted opacity-75">Define the title, priority, and validation steps.</p>
+    </div>
+
+    <form [formGroup]="caseForm" (ngSubmit)="onSubmit()">
+      <div *ngIf="error" class="alert alert-danger mb-4 py-2 border-0" style="background: rgba(255, 0, 85, 0.1); color: #ff0055;">
+        {{ error }}
+      </div>
+
+      <div class="row g-4 mb-4">
+        <div class="col-12">
+          <label class="form-label text-main opacity-75 fw-medium fs-7">CASE TITLE</label>
+          <input type="text" formControlName="title" class="form-control cyber-input" placeholder="e.g., Verify Login with Invalid Credentials">
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label text-main opacity-75 fw-medium fs-7">PRIORITY</label>
+          <select formControlName="priority" class="form-select cyber-input">
+            <option *ngFor="let p of priorities" [value]="p">{{ p }}</option>
+          </select>
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label text-main opacity-75 fw-medium fs-7">TYPE</label>
+          <select formControlName="type" class="form-select cyber-input">
+            <option *ngFor="let t of types" [value]="t">{{ t }}</option>
+          </select>
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label text-main opacity-75 fw-medium fs-7">EST. TIME (MINS)</label>
+          <input type="number" formControlName="estimatedTime" class="form-control cyber-input">
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label text-main opacity-75 fw-medium fs-7">DESCRIPTION (OPTIONAL)</label>
+        <textarea formControlName="description" class="form-control cyber-input" rows="2"></textarea>
+      </div>
+
+      <!-- Test Steps Section -->
+      <div class="mb-5">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <label class="form-label text-main opacity-75 fw-medium fs-7 mb-0">TEST STEPS</label>
+          <button type="button" (click)="addStep()" class="btn btn-cyber-outline btn-sm py-1 px-3">
+            <i data-lucide="plus" class="me-1" style="width: 14px;"></i> Add Step
+          </button>
+        </div>
+
+        <div formArrayName="steps" class="steps-container">
+          <div *ngFor="let step of steps.controls; let i = index" [formGroupName]="i" class="glass-panel p-3 mb-3 border-glass shadow-sm position-relative fade-in">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="badge bg-primary-accent fs-8">Step #{{ i + 1 }}</span>
+              <button *ngIf="steps.length > 1" type="button" (click)="removeStep(i)" class="btn btn-link p-0 text-muted hover-danger-accent transition">
+                <i data-lucide="trash-2" style="width: 16px;"></i>
+              </button>
+            </div>
+            
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label text-muted fs-8 fw-bold mb-1">ACTION</label>
+                <textarea formControlName="action" class="form-control cyber-input bg-dark-soft" rows="2" placeholder="User clicks on..."></textarea>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label text-muted fs-8 fw-bold mb-1">EXPECTED RESULT</label>
+                <textarea formControlName="expectedResult" class="form-control cyber-input bg-dark-soft" rows="2" placeholder="System should..."></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex gap-3 mt-5">
+        <button type="button" (click)="close.emit()" class="btn btn-cyber-outline flex-grow-1 py-3" [disabled]="loading">
+          Cancel
+        </button>
+        <button type="submit" class="btn btn-cyber flex-grow-1 py-3" [disabled]="loading || caseForm.invalid">
+          <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+          Create Test Case
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<style>
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    z-index: 2000;
+  }
+  .scrollable-modal::-webkit-scrollbar { width: 6px; }
+  .scrollable-modal::-webkit-scrollbar-track { background: transparent; }
+  .scrollable-modal::-webkit-scrollbar-thumb { background: var(--border-glass); border-radius: 10px; }
+  
+  .cyber-input {
+    background: var(--highlight-glass) !important;
+    border: 1px solid var(--border-glass);
+    color: var(--text-main) !important;
+    padding: 0.8rem 1rem;
+    border-radius: 10px;
+    font-size: 0.9rem;
+  }
+  .cyber-input:focus { border-color: var(--primary-accent); box-shadow: 0 0 10px rgba(0, 240, 255, 0.2); outline: none; }
+  .bg-dark-soft { background: rgba(0,0,0,0.2) !important; }
+  .hover-danger-accent:hover { color: var(--danger-accent) !important; }
+</style>

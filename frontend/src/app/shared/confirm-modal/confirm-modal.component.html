@@ -1,0 +1,48 @@
+<div class="modal-overlay d-flex align-items-center justify-content-center p-3" (click)="$event.target === $event.currentTarget && close.emit()">
+  <div class="glass-panel p-lg-5 p-4 text-center shadow-lg fade-in" style="width: 100%; max-width: 450px; border-top: 4px solid var(--danger-accent);">
+    
+    <div class="mb-4">
+      <div class="d-inline-flex p-3 rounded-circle mb-3" style="background: rgba(255, 0, 85, 0.1); color: var(--danger-accent);">
+        <i data-lucide="alert-triangle" style="width: 40px; height: 40px;"></i>
+      </div>
+      <h3 class="text-main mb-2">{{ title }}</h3>
+      <p class="text-muted opacity-75">{{ message }}</p>
+    </div>
+
+    <div class="d-flex gap-3 mt-4">
+      <button class="btn btn-cyber-outline flex-grow-1 py-3" (click)="close.emit()" [disabled]="loading">
+        Cancel
+      </button>
+      <button class="btn w-100 flex-grow-1 py-3" [ngClass]="confirmClass" (click)="confirm.emit()" [disabled]="loading">
+        <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+        {{ confirmText }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+    z-index: 3000;
+  }
+  .btn-danger {
+    background: linear-gradient(135deg, #ff0055, #ff4d4d) !important;
+    color: white !important;
+    border: none !important;
+    box-shadow: 0 4px 15px rgba(255, 0, 85, 0.3);
+    font-weight: 600;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+  }
+  .btn-danger:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 0, 85, 0.5);
+  }
+</style>

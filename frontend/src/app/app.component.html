@@ -1,0 +1,25 @@
+<ng-container *ngIf="!authService.isAuthenticated()">
+  <router-outlet></router-outlet>
+</ng-container>
+
+<ng-container *ngIf="authService.isAuthenticated()">
+  <div class="app-container">
+    <!-- Mobile Sidebar Overlay -->
+    <div class="sidebar-overlay" 
+         [class.active]="layoutService.isSidebarOpen()"
+         (click)="layoutService.closeSidebar()">
+    </div>
+
+    <!-- Sidebar with dynamic class -->
+    <app-sidebar class="glass-sidebar" 
+                 [class.open]="layoutService.isSidebarOpen()"
+                 style="width: 280px;"></app-sidebar>
+    
+    <div class="d-flex flex-column flex-grow-1 h-100 overflow-hidden" style="z-index: 5;">
+      <app-header class="glass-header"></app-header>
+      <main class="main-content">
+        <router-outlet></router-outlet>
+      </main>
+    </div>
+  </div>
+</ng-container>
